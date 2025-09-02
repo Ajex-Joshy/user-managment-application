@@ -2,7 +2,10 @@
 
 <div class="register-container">
     <h2 class="register-title">Create Account</h2>
-    <form action="/register" method="POST" class="register-form">
+    <% if (typeof err !== "undefined") { %>
+        <div class="error-message"><%= err %></div>
+    <% } %>
+    <form action="/user/register" method="POST" class="register-form">
         <div class="form-group">
             <label for="firstName">First Name:</label>
             <input id="firstName" type="text" name="firstName" placeholder="Enter your first name" required>

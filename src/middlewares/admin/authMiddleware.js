@@ -14,6 +14,6 @@ export const verifyAdmin = async (req, res, next) => {
         req.admin = admin;
         next();
     } catch (err) {
-        res.status(400).json({message: `Error: ${err.message}`})
+        res.render("admin/login", {err: "Login failed"})
     }
 }

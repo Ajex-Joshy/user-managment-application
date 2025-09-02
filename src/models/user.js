@@ -25,6 +25,7 @@ const userSchema = mongoose.Schema({
         type: String,
         required: [true, "email is required"],
         unique: [true, "email is already registered"],
+        lowercase: true,
         validate(value) {
             if (!validator.isEmail(value)) throw new Error("Enter a valid email id")
         }

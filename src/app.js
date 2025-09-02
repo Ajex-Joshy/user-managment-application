@@ -22,6 +22,13 @@ app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.static("public"));
+app.use((req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  next();
+});
 
 app.use('/user',userRouter);
 app.use('/admin',adminRouter)
+app.use('/', (req, res) => {
+    res.redirect('/user/login')
+})
