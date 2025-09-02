@@ -22,9 +22,11 @@ export const register = async (req, res) => {
 export const login = async(req, res) => {
     try {
         const { emailId, password} = req.body;
+        if (!emailId || !password ) throw new Error("All fields are required")
         if (!validator.isEmail(emailId)) throw new Error("Enter a valid email address");
         const user = await User.findOne({emailId,});
         if (!user) throw new Error("Invalid credentials");
+        if (user.role !== "user" && user.role !== "admin") throw new Error("Permission denied")
         const isPasswordCorrect = await bcrypt.compare(password, user.password);
         if (!isPasswordCorrect) throw new Error("Invalid credentials");
         const token = jwt.sign({id: user._id, role: user.role}, process.env.SECRET_KEY)

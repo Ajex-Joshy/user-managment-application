@@ -1,0 +1,33 @@
+
+
+<div class="register-container">
+    <h2 class="register-title">Create Account</h2>
+    <form action="/register" method="POST" class="register-form">
+        <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input id="firstName" type="text" name="firstName" placeholder="Enter your first name" required>
+        </div>
+        <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input id="lastName" type="text" name="lastName" placeholder="Enter your last name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input id="email" type="email" name="emailId" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="phoneNo">Phone No:</label>
+            <input id="phoneNo" type="text" name="phoneNo" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password:</label>
+            <input id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm your password" required>
+        </div>
+        <button type="submit" class="btn-register">Register</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="/user/login">Login</a></p>
+</div>

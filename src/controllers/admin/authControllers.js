@@ -8,6 +8,7 @@ dotenv.config()
 export const adminLogin = async (req, res) => {
      try {
         const {emailId, password} = req.body;
+         if (!emailId || !password) throw new Error("All fields are required")
         if (!validator.isEmail(emailId)) throw new Error("Enter a valid email id");
         const admin = await User.findOne({emailId, role: "admin"});
         if (!admin) throw new Error("Invalid credentials");

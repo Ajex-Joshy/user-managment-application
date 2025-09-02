@@ -9,7 +9,7 @@ router.get('/logout', adminLogout)
 router.get('/dashboard', verifyAdmin, getUsers)
 router.patch('/updateUser/:userId', verifyAdmin, updateUser)
 router.patch('/deleteUser/:userId', verifyAdmin, deleteUser)
-router.get('/addUser', verifyAdmin, addUser);
+router.post('/addUser', verifyAdmin, addUser);
 
 
 export default router;
