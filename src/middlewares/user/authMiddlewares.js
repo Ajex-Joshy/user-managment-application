@@ -8,7 +8,7 @@ export const verifyUser = async(req, res, next) => {
         if (!token) throw new Error("Token not found");
         const {id, role} = jwt.verify(token, process.env.SECRET_KEY);
         if (role !== "user") throw new Error("Permission denied");
-        const user = await User.find({_id: id, role,});
+        const user = await User.find({_id: id, role, idDeleted: false});
         if (!user) throw new Error("User not found");
         req.user = user;
         next();
