@@ -31,7 +31,7 @@ export const login = async(req, res) => {
         if (!isPasswordCorrect) throw new Error("Invalid credentials");
         const token = jwt.sign({id: user._id, role: user.role}, process.env.SECRET_KEY)
         res.cookie('token', token)
-        res.render("user/home")
+        res.redirect("/user/home")
     } catch (err) {
         res.render("user/login", {  title: "Login", err: `Error: ${err.message}`})
     }
